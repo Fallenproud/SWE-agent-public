@@ -1,0 +1,25 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Install dependencies for building
+RUN apt-get update && apt-get install -y     nodejs     npm     git     curl     && rm -rf /var/lib/apt/lists/*
+
+# Install Docker CLI (needed for agent operation)
+RUN curl -fsSL https://get.docker.com -o get-docker.sh &&     sh get-docker.sh
+
+COPY . /app
+
+# Install Python dependencies
+RUN pip install -e .
+
+# Build frontend
+WORKDIR /app/sweagent/frontend
+RUN npm install
+RUN npm run build
+
+# Back to root
+WORKDIR /app
+
+# Run server
+CMD ["python", "sweagent/api/server.py"]

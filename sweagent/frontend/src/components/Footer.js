@@ -1,13 +1,13 @@
 import "../static/footer.css";
+import React, { useContext } from "react";
+import { ConfigContext } from "../ConfigContext";
 
 const Footer = () => {
+  const config = useContext(ConfigContext);
   return (
     <footer>
       <div>
-        <p style={{ fontSize: "smaller" }}>
-          © 2024 John Yang, Carlos E. Jimenez, Alexander Wettig, Kilian Lieret,
-          Shunyu Yao, Karthik Narasimhan, Ofir Press
-        </p>
+        <p style={{ fontSize: "smaller" }}>{config.FOOTER_TEXT}</p>
       </div>
     </footer>
   );

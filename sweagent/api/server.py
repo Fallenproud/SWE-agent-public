@@ -28,6 +28,7 @@ from flask_socketio import SocketIO
 from sweagent import CONFIG_DIR, PACKAGE_DIR
 from sweagent.agent.agents import AgentArguments
 from sweagent.agent.models import ModelArguments
+from sweagent.api.config import get_config
 from sweagent.api.hooks import AgentUpdateHook, EnvUpdateHook, MainUpdateHook, WebUpdate
 from sweagent.api.utils import AttrDict, ThreadWithExc
 from sweagent.environment.swe_env import EnvironmentArguments
@@ -36,7 +37,7 @@ from sweagent.environment.swe_env import EnvironmentArguments
 sys.path.append(str(PACKAGE_DIR.parent))
 from run import ActionsArguments, Main, ScriptArguments
 
-app = Flask(__name__, template_folder=Path(__file__).parent)
+app = Flask(__name__, template_folder=Path(__file__).parent, static_folder="../frontend/build", static_url_path="/")
 CORS(app)
 socketio = SocketIO(app, cors_allowed_origins="*")
 # Setting these variables outside of `if __name__ == "__main__"` because when run Flask server with
@@ -93,9 +94,23 @@ class MainThread(ThreadWithExc):
         self._wu.up_agent("Run stopped by user")
 
 
+@app.route("/config")
+def config():
+    return get_config()
+
+
 @app.route("/")
 def index():
+    if (Path(app.static_folder) / "index.html").exists():
+        return app.send_static_file("index.html")
     return render_template("index.html")
+
+
+@app.errorhandler(404)
+def not_found(e):
+    if (Path(app.static_folder) / "index.html").exists():
+        return app.send_static_file("index.html")
+    return e
 
 
 @socketio.on("connect")
