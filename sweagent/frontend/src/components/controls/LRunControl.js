@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Tab, Tabs } from "react-bootstrap";
 import Form from "react-bootstrap/Form";
 import "../../static/runControl.css";
 import { PlayFill, StopFill } from "react-bootstrap-icons";
 
 import { Link } from "react-router-dom";
+import { ConfigContext } from "../../ConfigContext";
 
 function LRunControl({
   isComputing,
@@ -17,6 +18,7 @@ function LRunControl({
   setRunConfig,
   runConfigDefault,
 }) {
+  const config = useContext(ConfigContext);
   // ps = problem statement
   const [psType, setPsType] = useState("gh");
   const defaultInstallCommand = "pip install --editable .";
@@ -268,10 +270,11 @@ function LRunControl({
               <input
                 type="text"
                 className="form-control"
-                placeholder="gpt4"
+                placeholder={config.DEFAULT_MODEL}
                 onChange={(e) =>
                   setRunConfig((draft) => {
-                    draft.agent.model.model_name = e.target.value || "gpt4";
+                    draft.agent.model.model_name =
+                      e.target.value || config.DEFAULT_MODEL;
                   })
                 }
               />
@@ -355,7 +358,7 @@ function LRunControl({
         <div className="extraButtons">
           <div className="btn-group" role="group" aria-label="Basic example">
             <Link
-              to="https://github.com/princeton-nlp/SWE-agent"
+              to={config.GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
             >

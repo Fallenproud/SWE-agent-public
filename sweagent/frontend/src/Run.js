@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useContext } from "react";
 import axios from "axios";
 import io from "socket.io-client";
 import "./static/run.css";
@@ -7,12 +7,14 @@ import EnvFeed from "./components/panels/EnvFeed";
 import LogPanel from "./components/panels/LogPanel";
 import LRunControl from "./components/controls/LRunControl";
 import { useImmer } from "use-immer";
+import { ConfigContext } from "./ConfigContext";
 
 const url = ""; // Will get this from .env
 // Connect to Socket.io
 const socket = io(url);
 
 function Run() {
+  const config = useContext(ConfigContext);
   const [isConnected, setIsConnected] = useState(socket.connected);
   const [errorBanner, setErrorBanner] = useState("");
 
@@ -296,10 +298,7 @@ function Run() {
           {errorBanner}
           <br />
           If you think this was a bug, please head over to{" "}
-          <a
-            href="https://github.com/princeton-nlp/swe-agent/issues"
-            target="blank"
-          >
+          <a href={config.GITHUB_URL + "/issues"} target="blank">
             our GitHub issue tracker
           </a>
           , check if someone has already reported the issue, and if not, create

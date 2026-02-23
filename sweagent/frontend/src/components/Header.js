@@ -1,33 +1,24 @@
-import React from "react";
+import React, { useContext } from "react";
 import "../static/header.css";
-import logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
+import { ConfigContext } from "../ConfigContext";
 
 const Header = () => {
+  const config = useContext(ConfigContext);
+
   return (
     <>
       <header>
-        <Link
-          to="https://github.com/princeton-nlp/swe-agent"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link to={config.GITHUB_URL} target="_blank" rel="noopener noreferrer">
           <img
-            src={logo}
+            src={config.LOGO_URL}
             style={{ height: 50, marginRight: 20 }}
-            alt="swe agent logo"
+            alt={config.APP_TITLE + " logo"}
           />
         </Link>
-        {/* <Link to="/">
-          <button>Home</button>
-        </Link>
-        <Link
-          to="https://discord.gg/AVEFbBn2rH"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <button>Discord</button>
-        </Link> */}
+        {config.SHOW_HEADER_LINKS && (
+          <>{/* Additional links can be added here if needed */}</>
+        )}
       </header>
     </>
   );

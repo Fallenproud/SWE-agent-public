@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  swe-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_TITLE=SWE-agent
+      - LOGO_URL=/static/logo.png
+      - GITHUB_URL=https://github.com/princeton-nlp/swe-agent
+      - DISCORD_URL=https://discord.gg/AVEFbBn2rH
+      - FOOTER_TEXT=© 2024 SWE-agent Team
+      - DEFAULT_MODEL=gpt4
+      - SHOW_HEADER_LINKS=true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
