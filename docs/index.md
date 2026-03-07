@@ -4,6 +4,27 @@
 
 SWE-agent turns LMs (e.g. GPT-4) into software engineering agents that can fix bugs and issues in real GitHub repositories.
 
+## Project overview and progression
+
+SWE-agent currently provides a full workflow around autonomous software engineering: a repository-aware core agent, a Docker-backed execution environment, CLI entry points, a web UI, configurable commands and demonstrations, and documentation for installation, usage, and development.
+
+### Completed milestones
+
+- Real-repository issue solving with the Agent-Computer Interface (ACI)
+- CLI, web UI, and Codespaces-based entry points
+- Local repository support and customizable environment setup
+- Expanded documentation, configuration, and reference material
+- Performance improvements such as cached environments and faster setup workflows
+
+### Current improvement areas
+
+- Better dependency and environment compatibility
+- More observability for runs, failures, and trajectories
+- Additional configuration presets and model/provider integrations
+- More tutorials, troubleshooting guides, and benchmark examples
+
+For release details, see the [changelog](installation/changelog.md). For active work and community discussion, visit [GitHub issues](https://github.com/princeton-nlp/SWE-agent/issues) and the [Discord server](https://discord.gg/AVEFbBn2rH).
+
 <div class="grid cards" markdown>
 
 -   :material-book:{ .lg .middle } __Background & goals__
