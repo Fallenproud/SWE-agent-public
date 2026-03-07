@@ -37,6 +37,42 @@ Read our [documentation][docs] to learn more:
 * [Benchmarking on SWE-bench](https://princeton-nlp.github.io/SWE-agent/usage/benchmarking/)
 * [Frequently Asked Questions](https://princeton-nlp.github.io/SWE-agent/faq/)
 
+## 📌 Project overview & current progression
+
+SWE-agent is no longer just a research prototype: the repository already contains the main pieces needed to run, inspect, and improve an autonomous software engineering workflow. Today, the project includes:
+
+- a **core agent** that turns language models into repository-aware software engineering agents,
+- a **Docker-backed execution environment** for safe task setup, code execution, and patch generation,
+- a **command line workflow** for GitHub issues, local repositories, and replaying saved trajectories,
+- a **web UI** for interactive runs and live monitoring,
+- a **configuration system** for commands, demonstrations, models, and environment setup,
+- and a **documentation + changelog + contribution flow** that supports onboarding and continued development.
+
+### ✅ Completed milestones
+
+Based on the current codebase and changelog, the project has already delivered several important milestones:
+
+- **Core issue-solving workflow released** for real GitHub repositories with an Agent-Computer Interface (ACI).
+- **Local repository support and custom environment setup** so the agent can be used beyond the benchmark harness.
+- **Multiple access paths** through the CLI, a browser-based web UI, and GitHub Codespaces onboarding.
+- **Improved documentation and contributor guidance**, including dedicated installation, usage, configuration, and reference pages.
+- **Performance work** such as cached task images, shallow cloning, and other environment/setup speedups.
+- **Web UI and usability improvements** including better scrolling, markdown rendering, logging, and timeout visibility.
+- **Broader configuration and model support** for different providers and deployment setups.
+
+### 🔭 Upcoming tasks, enhancements, and improvement opportunities
+
+The repository already covers the end-to-end workflow, so the most useful next steps are continued enhancements in a few practical areas:
+
+- **Reliability and compatibility:** keep improving dependency compatibility, environment setup robustness, and cross-platform behavior.
+- **Evaluation and benchmarking:** expand reproducible benchmark workflows, reporting, and examples for comparing configurations.
+- **UI polish and observability:** add more run visibility, clearer progress feedback, and easier inspection of failures and trajectories.
+- **Configuration presets and model integrations:** make it easier to adopt new providers, new defaults, and task-specific templates.
+- **Developer experience:** keep simplifying installation, testing, local development, and contribution workflows.
+- **Documentation depth:** add more real-world tutorials, troubleshooting guides, and project-status updates as the codebase evolves.
+
+For release-by-release details, see the [changelog](CHANGELOG.md). For planned work and community discussion, check the [issue tracker](https://github.com/princeton-nlp/SWE-agent/issues) and [Discord](https://discord.gg/AVEFbBn2rH).
+
 Our most recent lecture touches on the project's motivation,
 showcases our research findings and provides a hands-on tutorial on how to install,
 use, and configure SWE-agent:
