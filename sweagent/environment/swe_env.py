@@ -400,8 +400,7 @@ class SWEEnv(gym.Env):
         with open(path_to_patch, "w") as f:
             f.write(self.record["test_patch"])
         subprocess.run(
-            f"docker cp {path_to_patch} {self.container_name}:/root/test.patch",
-            shell=True,
+            ["docker", "cp", path_to_patch, f"{self.container_name}:/root/test.patch"],
             check=False,
         )
         self.communicate_with_handling(
