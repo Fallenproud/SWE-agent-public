@@ -284,7 +284,7 @@ class OpenAIModel(BaseModel):
         # Remove system messages if it is a demonstration
         if is_demonstration:
             history = [entry for entry in history if entry["role"] != "system"]
-            return "\n".join([entry["content"] for entry in history])
+            return "\n".join(entry["content"] for entry in history)
         # Return history components with just role, content fields
         return [{k: v for k, v in entry.items() if k in ["role", "content"]} for entry in history]
 
@@ -590,7 +590,7 @@ def anthropic_history_to_messages(
     # Remove system messages if it is a demonstration
     if is_demonstration:
         history = [entry for entry in history if entry["role"] != "system"]
-        return "\n".join([entry["content"] for entry in history])
+        return "\n".join(entry["content"] for entry in history)
 
     # Return history components with just role, content fields (no system message)
     messages = [
@@ -692,7 +692,7 @@ class OllamaModel(BaseModel):
         # Remove system messages if it is a demonstration
         if is_demonstration:
             history = [entry for entry in history if entry["role"] != "system"]
-            return "\n".join([entry["content"] for entry in history])
+            return "\n".join(entry["content"] for entry in history)
         # Return history components with just role, content fields
         return [{k: v for k, v in entry.items() if k in ["role", "content"]} for entry in history]
 
@@ -841,7 +841,7 @@ class HumanModel(BaseModel):
         # Remove system messages if it is a demonstration
         if is_demonstration:
             history = [entry for entry in history if entry["role"] != "system"]
-            return "\n".join([entry["content"] for entry in history])
+            return "\n".join(entry["content"] for entry in history)
         # Return history components with just role, content fields
         return [{k: v for k, v in entry.items() if k in ["role", "content"]} for entry in history]
 
