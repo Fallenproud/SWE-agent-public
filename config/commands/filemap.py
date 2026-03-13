@@ -36,14 +36,12 @@ query = language.query("""
   body: (_) @body)
 """)
 
-# TODO: consider special casing docstrings such that they are not elided. This
-# could be accomplished by checking whether `body.text.decode('utf8')` starts
-# with `"""` or `'''`.
 elide_line_ranges = [
     (node.start_point[0], node.end_point[0])
     for node, _ in query.captures(tree.root_node)
     # Only elide if it's sufficiently long
     if node.end_point[0] - node.start_point[0] >= 5
+    and not node.text.decode("utf8").strip().startswith(('"""', "'''"))
 ]
 # Note that tree-sitter line numbers are 0-indexed, but we display 1-indexed.
 elide_lines = {line for start, end in elide_line_ranges for line in range(start, end + 1)}
