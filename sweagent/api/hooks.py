@@ -136,7 +136,6 @@ class AgentUpdateHook(AgentHook):
         )
 
     def on_sub_action_started(self, *, sub_action: dict):
-        # msg = f"```bash\n{sub_action['action']}\n```"
         msg = "$ " + sub_action["action"].strip()
         self._sub_action = sub_action["action"].strip()
         self._wu.up_env(message=msg, thought_idx=self._thought_idx, type_="command")
@@ -159,21 +158,3 @@ class EnvUpdateHook(EnvHook):
 
     def on_close(self):
         self._wu.up_env(message="Environment closed", format="text", type_="info")
-
-    # def on_query_message_added(
-    #         self,
-    #         *,
-    #         role: str,
-    #         content: str,
-    #         agent: str,
-    #         is_demo: bool = False,
-    #         thought: str = "",
-    #         action: str = ""
-    #     ):
-    #     if role == "assistant":
-    #         return
-    #     if thought or action:
-    #         return
-    #     if is_demo:
-    #         return self._wu.up_agent(title="Demo", message=content, thought_idx=self._thought_idx + 1)
-    #     self._wu.up_agent(title="Query", message=content, thought_idx=self._thought_idx + 1)
